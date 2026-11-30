@@ -1,0 +1,15 @@
+# Binaries
+tfq
+dist/
+
+# Go
+*.test
+*.out
+vendor/
+
+# GoReleaser
+.goreleaser.yaml.bak
+
+# OS
+.DS_Store
+Thumbs.db

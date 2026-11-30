@@ -1,0 +1,114 @@
+version: 2
+
+project_name: tfq
+
+before:
+  hooks:
+    - go mod tidy
+    - go vet ./...
+
+builds:
+  - id: tfq
+    main: ./cmd/tfq
+    binary: tfq
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - id: tfq
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^chore:"
+      - Merge pull request
+      - Merge branch
+
+release:
+  github:
+    owner: avinashvidyarthi
+    name: tfq
+  draft: false
+  prerelease: auto
+  name_template: "v{{ .Version }}"
+
+brews:
+  - name: tfq
+    repository:
+      owner: avinashvidyarthi
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    homepage: "https://github.com/avinashvidyarthi/tfq"
+    description: "jq-style query and in-place editing for Terraform .tfvars files"
+    license: "MIT"
+    folder: Formula
+    install: |
+      bin.install "tfq"
+    test: |
+      system "#{bin}/tfq", "--version"
+
+scoops:
+  - repository:
+      owner: avinashvidyarthi
+      name: scoop-bucket
+      token: "{{ .Env.SCOOP_BUCKET_TOKEN }}"
+    homepage: "https://github.com/avinashvidyarthi/tfq"
+    description: "jq-style query and in-place editing for Terraform .tfvars files"
+    license: "MIT"
+
+nfpms:
+  - id: tfq
+    package_name: tfq
+    vendor: avinashvidyarthi
+    homepage: "https://github.com/avinashvidyarthi/tfq"
+    maintainer: "avinashvidyarthi"
+    description: "jq-style query and in-place editing for Terraform .tfvars files"
+    license: MIT
+    formats:
+      - deb
+      - rpm
+    contents:
+      - src: ./README.md
+        dst: /usr/share/doc/tfq/README.md
+
+signs:
+  - artifacts: checksum
+    args:
+      - "--batch"
+      - "--local-user"
+      - "{{ .Env.GPG_FINGERPRINT }}"
+      - "--output"
+      - "${signature}"
+      - "--detach-sign"
+      - "${artifact}"
