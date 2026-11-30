@@ -54,19 +54,6 @@ $ tfq '.cidrs | length' infra.tfvars
 go install github.com/avinashvidyarthi/tfq/cmd/tfq@latest
 ```
 
-### Homebrew (macOS / Linux)
-
-```bash
-brew install avinashvidyarthi/tap/tfq
-```
-
-### Scoop (Windows)
-
-```bash
-scoop bucket add avinashvidyarthi https://github.com/avinashvidyarthi/scoop-bucket
-scoop install tfq
-```
-
 ### Download a binary
 
 Grab a prebuilt archive + `checksums.txt` from [GitHub Releases](https://github.com/avinashvidyarthi/tfq/releases) for your platform: `linux/amd64`, `linux/arm64`, `darwin/amd64`, `darwin/arm64`, `windows/amd64`, `windows/arm64`.

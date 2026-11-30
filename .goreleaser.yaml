@@ -63,30 +63,6 @@ release:
   prerelease: auto
   name_template: "v{{ .Version }}"
 
-brews:
-  - name: tfq
-    repository:
-      owner: avinashvidyarthi
-      name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
-    homepage: "https://github.com/avinashvidyarthi/tfq"
-    description: "jq-style query and in-place editing for Terraform .tfvars files"
-    license: "MIT"
-    folder: Formula
-    install: |
-      bin.install "tfq"
-    test: |
-      system "#{bin}/tfq", "--version"
-
-scoops:
-  - repository:
-      owner: avinashvidyarthi
-      name: scoop-bucket
-      token: "{{ .Env.SCOOP_BUCKET_TOKEN }}"
-    homepage: "https://github.com/avinashvidyarthi/tfq"
-    description: "jq-style query and in-place editing for Terraform .tfvars files"
-    license: "MIT"
-
 nfpms:
   - id: tfq
     package_name: tfq
